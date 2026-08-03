@@ -1,4 +1,4 @@
-const { loadTasks, saveTasks } = require('../taskStore');
+const { loadTasks, saveTasks, completeTask } = require('../taskStore');
 
 async function complete(args) {
   const id = Number(args[0]);
@@ -8,15 +8,15 @@ async function complete(args) {
   }
 
   const tasks = await loadTasks();
-  const task = tasks.find(t => t.id === id);
-  if (!task) {
-    console.log(`Task ${id} not found.`);
+  const result = completeTask(tasks, id);
+
+  if (!result.success) {
+    console.log(result.error);
     return;
   }
 
-  task.completed = true;
-  await saveTasks(tasks);
-  console.log(`Completed task ${id}: ${task.text}`);
+  await saveTasks(result.tasks);
+  console.log(`Completed task ${id}`);
 }
 
 module.exports = complete;

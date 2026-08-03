@@ -1,4 +1,4 @@
-const { loadTasks, saveTasks, nextId } = require('../taskStore');
+const { loadTasks, saveTasks, addTask } = require('../taskStore');
 
 async function add(args) {
   const text = args.join(' ').trim();
@@ -8,16 +8,10 @@ async function add(args) {
   }
 
   const tasks = await loadTasks();
-  const task = {
-    id: nextId(tasks),
-    text,
-    completed: false,
-    createdAt: new Date().toISOString(),
-  };
-  tasks.push(task);
-  await saveTasks(tasks);
+  const result = addTask(tasks, text);
+  await saveTasks(result.tasks);
 
-  console.log(`Added task ${task.id}: ${task.text}`);
+  console.log(`Added task ${result.task.id}: ${result.task.text}`);
 }
 
 module.exports = add;
