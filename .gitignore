@@ -32,3 +32,5 @@ Thumbs.db
 *.pid
 *.pid.lock
 
+tasks.json
+tests/tasks.test.json

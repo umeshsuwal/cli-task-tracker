@@ -1,14 +1,8 @@
 [
   {
-    "id": 1,
-    "text": "Buy milk",
-    "completed": true,
-    "createdAt": "2026-08-02T01:52:20.526Z"
-  },
-  {
     "id": 2,
     "text": "Testing for task 2",
-    "completed": false,
-    "createdAt": "2026-08-02T01:52:29.150Z"
+    "completed": true,
+    "createdAt": "2026-08-03T10:35:37.578Z"
   }
 ]
