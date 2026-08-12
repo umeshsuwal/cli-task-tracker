@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-const add = require('./commands/add');
-const list = require('./commands/list');
-const complete = require('./commands/complete');
-const del = require('./commands/delete');
+import { add } from './commands/add';
+import { complete } from './commands/complete';
+import { del } from './commands/delete';
+import { list } from './commands/list';
 
-async function main() {
+export async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const command = args[0];
   const rest = args.slice(1);
@@ -13,7 +13,7 @@ async function main() {
     if (command === 'add') {
       await add(rest);
     } else if (command === 'list') {
-      await list(rest);
+      await list();
     } else if (command === 'complete') {
       await complete(rest);
     } else if (command === 'delete') {
@@ -21,8 +21,12 @@ async function main() {
     } else {
       console.log('Usage: node index.js <add|list|complete|delete> [args]');
     }
-  } catch (err) {
-    console.error('Error:', err.message);
+  } catch (err: unknown) {
+    if (err instanceof Error) {
+      console.error('Error:', err.message);
+    } else {
+      console.error('Error:', String(err));
+    }
     process.exitCode = 1;
   }
 }

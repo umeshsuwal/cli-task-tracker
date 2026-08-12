@@ -1,13 +1,14 @@
-const { loadTasks, saveTasks, completeTask } = require('../taskStore');
+import { Task } from '../types';
+import { completeTask, loadTasks, saveTasks } from '../taskStore';
 
-async function complete(args) {
+export async function complete(args: string[]): Promise<void> {
   const id = Number(args[0]);
   if (!id) {
     console.log('Usage: node index.js complete <id>');
     return;
   }
 
-  const tasks = await loadTasks();
+  const tasks: Task[] = await loadTasks();
   const result = completeTask(tasks, id);
 
   if (!result.success) {
@@ -18,5 +19,3 @@ async function complete(args) {
   await saveTasks(result.tasks);
   console.log(`Completed task ${id}`);
 }
-
-module.exports = complete;

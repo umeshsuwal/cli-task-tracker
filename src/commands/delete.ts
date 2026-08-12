@@ -1,13 +1,14 @@
-const { loadTasks, saveTasks, deleteTask } = require('../taskStore');
+import { Task } from '../types';
+import { deleteTask, loadTasks, saveTasks } from '../taskStore';
 
-async function del(args) {
+export async function del(args: string[]): Promise<void> {
   const id = Number(args[0]);
   if (!id) {
     console.log('Usage: node index.js delete <id>');
     return;
   }
 
-  const tasks = await loadTasks();
+  const tasks: Task[] = await loadTasks();
   const result = deleteTask(tasks, id);
 
   if (!result.success) {
@@ -18,5 +19,3 @@ async function del(args) {
   await saveTasks(result.tasks);
   console.log(`Deleted task ${id}`);
 }
-
-module.exports = del;
