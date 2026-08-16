@@ -1,6 +1,6 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
-import { Task } from './types';
+import { NewTask, Task } from './types';
 
 export interface TaskStore {
   loadTasks: () => Promise<Task[]>;
@@ -61,10 +61,14 @@ export function nextId(tasks: Task[]): number {
 }
 
 export function addTask(tasks: Task[], text: string): AddTaskResult {
-  const task: Task = {
-    id: nextId(tasks),
+  const draft: NewTask = {
     text,
     completed: false,
+  };
+
+  const task: Task = {
+    id: nextId(tasks),
+    ...draft,
     createdAt: new Date().toISOString(),
   };
 

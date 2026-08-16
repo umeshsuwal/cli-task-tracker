@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "typecheck": "tsc --noEmit",
     "start": "ts-node src/index.ts",
     "test": "node --test -r ts-node/register tests/*.test.ts",
     "task:list": "ts-node src/index.ts list",

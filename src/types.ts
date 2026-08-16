@@ -4,3 +4,5 @@ export interface Task {
   completed: boolean;
   createdAt: string;
 }
+
+export type NewTask = Omit<Task, 'id' | 'createdAt'>;
